@@ -2,7 +2,9 @@
 
 A small Unix shell written in C++, built from scratch so I could finally understand what a shell actually does.
 
-I type commands into a terminal all day without thinking about it. At some point I wanted to know what really happens between pressing Enter and a program running. So I started Orbit, and kept notes as I went. This README is partly the project overview and partly what I learned along the way.
+I always found terminals fascinating. Maybe it was just the commands , the blinking cursor or the just typing in the terminal made me feel like a real developer. For a long time , I enjoyed that feeling without understanding what's happening under the hood.
+
+So I decided to venture into the deep forest of UNIX , system programming and process management calling this little adventure of "Obrit". I started writing code and keeping [notes](notes.md) along the way . This README is a mix of what Orbit is , how it works and the things I learnt while building it.
 
 ## What works today
 
