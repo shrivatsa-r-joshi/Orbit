@@ -1,8 +1,10 @@
 // orbit - shell
 #include <iostream>
-#include "include/execute_command.hpp"
-#include "include/parse_line.hpp"
-#include "include/read_line.hpp"
+
+#include "execute_command.hpp"
+#include "parse_line.hpp"
+#include "read_line.hpp"
+#include "prompt_head.hpp"
 
 
 using namespace std;
@@ -11,7 +13,7 @@ void orbit() {
 	string input;
 
 	while(1) {
-		cout << "orbit> ";
+		display_prompt();
 
 		if(!getline(cin,input)) {
 			break;

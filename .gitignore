@@ -1,0 +1,14 @@
+
+# Build files
+build/
+cmake-build-*/
+
+# Compiled binaries
+orbit
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

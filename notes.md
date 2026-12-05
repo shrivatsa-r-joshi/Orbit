@@ -30,6 +30,7 @@ Every process has a unique ID (PID)
 - argv = 
 - parse = process of taking raw input and understanding its strcuture and meaning according to a set of rules
 	- it take the word and then breaks into parts that the computer can understand -  "echo" -> "Hello" -> "world" ->  NULL
+- #pragma once - This tells the complier to include the header only once per translation unit. 
 
 ## Creating a shell 
 - PART 1 - 
@@ -69,7 +70,20 @@ Every process has a unique ID (PID)
 		- Executing cd in a child process , only the child's dir changes it doesnt change the parent dir
 		- For this we use chdir() from unistd.h library 
 		- getenv()[https://www.man7.org/linux/man-pages/man3/getenv.3.html] function searched the environment list to find the env var name 
-	- Difference between cerr and perror 
+	- Q. Difference between cerr and perror 
 		- Its the same as figuring out the difference between printf vs cout 
+		- printf() : Relies on format specifiers to interpret data types
+		- cout : Type-safe. It automatically determines the data type of the variable being output and applies appropriate formatting
+		- Generally printf() is considered faster due to its lower level implementation 
+		- cerr is virtually the same as fprintf while perror will also load and display the appropriate error message depending on perror and also this cannot display variables 
+	- If tokens[0] == cd , and then we will have two if statements one is with arguments and the other is without arguments -> tokens.size() == -1 then it should lead to "HOME" -> const char* home = getenv("HOME) ..
+	- And the one with arguments will use chdir(tokens[1].c_str() != 0)
+
+- PART 2.1 
+	- Changing the prompt head -> for this we use cwd(current working directory) , if getcwd(cwd, sizeof(cwd)) == nullptr , then we will return "orbit" then if pos (path.find_last_of("/")) is string::npos then return path
+	- For handling the root dir , we check whether pos == length of path -1 && pos == 0 , return "/"
+
+- PART 2.2 
+	- Using AI to create a make file 
 	 
 	

@@ -1,5 +1,5 @@
-#ifndef BUILTINS_HPP
-#define BUILTINS_HPP
+#pragma once
+
 
 #include <cctype>
 #include <cstdio>
@@ -72,4 +72,3 @@ void execute_command(const vector<string> &tokens) {
   }
 }
 
-#endif
