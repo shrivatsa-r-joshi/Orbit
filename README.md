@@ -1,4 +1,4 @@
-# Orbit v0.1 prompt update
+# Orbit v0.1 update
 
 ## Files
 - `main.cpp`
