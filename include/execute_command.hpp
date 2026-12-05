@@ -1,43 +1,75 @@
-#include <unistd.h>
-#include <sys/types.h>
+#ifndef BUILTINS_HPP
+#define BUILTINS_HPP
+
 #include <cctype>
-#include <vector>
+#include <cstdio>
+#include <cstdlib>
+#include <iostream>
 #include <string>
+#include <sys/wait.h>
+#include <cerrno>
+#include <sys/types.h>
+#include <unistd.h>
+#include <vector>
 using namespace std;
 
-void execute_command(const vector<string>& tokens) {
-    if (tokens.empty()) {
-        return;
-    }
+void execute_command(const vector<string> &tokens) {
+  if (tokens.empty()) {
+    return;
+  }
 
-    vector<string> args_storage = tokens;
-    vector<char*> args;
-    args.reserve(args_storage.size() + 1);
+  if (tokens[0] == "cd") {
+      if (tokens.size() == 1) {
+          const char *home = getenv("HOME");
+  
+          if (home == nullptr) {
+              cerr << "orbit: HOME not set\n";
+              return;
+          }
+  
+          if (chdir(home) != 0) {
+              perror("orbit: cd");
+          }
+  
+          return;
+      }
+  
+      if (chdir(tokens[1].c_str()) != 0) {
+          perror("orbit: cd");
+      }
+  
+      return;
+  }
 
-    for (string& token : args_storage) {
-        args.push_back(&token[0]);
-    }
-    args.push_back(nullptr);
+  vector<string> args_storage = tokens;
+  vector<char *> args;
+  args.reserve(args_storage.size() + 1);
 
-    pid_t pid = fork();
+  for (string &token : args_storage) {
+    args.push_back(token.data());
+  }
+  args.push_back(nullptr);
 
-    if (pid == -1) {
-        perror("orbit: fork");
-        return;
-    }
+  pid_t pid = fork();
 
-    else if (pid == 0) {
-        execvp(args[0], args.data());
-        perror("orbit: execvp");
-        _exit(127);
+  if (pid == -1) {
+    perror("orbit: fork");
+    return;
+  }
+
+  else if (pid == 0) {
+    execvp(args[0], args.data());
+    perror("orbit: execvp");
+    _exit(127);
+  } else {
+    int status;
+    while (waitpid(pid, &status, 0) == -1) {
+      if (errno != EINTR) {
+        perror("orbit: waitpid");
+        break;
+      }
     }
-    else {
-        int status;
-        while (waitpid(pid, &status, 0) == -1) {
-            if (errno != EINTR) {
-                perror("orbit: waitpid");
-                break;
-            }
-        }
-    }
+  }
 }
+
+#endif

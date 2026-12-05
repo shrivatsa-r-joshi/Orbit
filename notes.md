@@ -9,6 +9,7 @@
   - Process creating and management 
   - Input/Output redirection 
   - Piper and inter-process communication 
+4. POSIX - Portable operating system interface that defines the language interface between application programs and the UNIX operating system. 
 
 ### How a shell interacts with the operating system 
 Every process has a unique ID (PID) 
@@ -61,6 +62,14 @@ Every process has a unique ID (PID)
 		- execvp() - Replaces the child process with the requested program 
 		- waitpid() - Makes the parent wait for the child process
 		- argv - Array of executable passed to the executable 
-		-  
+
+- PART 2 -
+	- Implementing cd -
+		- When we execture fork() the os creates a child process , this inherits the parents current working dir
+		- Executing cd in a child process , only the child's dir changes it doesnt change the parent dir
+		- For this we use chdir() from unistd.h library 
+		- getenv()[https://www.man7.org/linux/man-pages/man3/getenv.3.html] function searched the environment list to find the env var name 
+	- Difference between cerr and perror 
+		- Its the same as figuring out the difference between printf vs cout 
 	 
 	

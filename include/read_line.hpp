@@ -9,11 +9,6 @@ string read_line() {
 
 	while((c = cin.get() != EOF && c != '\n')) {
 		buffer += static_cast<char>(c);
-
-		if (buffer == "exit") {
-			cout << "Have a nice day!";
-			break;
-		}
 	}
 	return buffer;
 }

@@ -17,6 +17,12 @@ void orbit() {
 			break;
 		}
 
+		
+		if(input == "exit") {
+			cout << "Have a nice day!";
+			break;
+		}
+
 		vector<string> tokens = parse_line(input);
 		execute_command(tokens);
 
