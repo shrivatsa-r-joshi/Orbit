@@ -31,6 +31,9 @@ Every process has a unique ID (PID)
 - parse = process of taking raw input and understanding its strcuture and meaning according to a set of rules
 	- it take the word and then breaks into parts that the computer can understand -  "echo" -> "Hello" -> "world" ->  NULL
 - #pragma once - This tells the complier to include the header only once per translation unit. 
+- ICANON - Controls the canonical input and waits until the enter is pressed in terminal 
+- ECHO - characters are automatically displayed !
+- ifndef - stands for "if not defined" -> its a preprocessor directive used to prevent a header file from being included multiple times 
 
 ## Creating a shell 
 - PART 1 - 
@@ -38,7 +41,7 @@ Every process has a unique ID (PID)
 		string read_line() {
 		string buffer;
 		int c;
-
+	
 		while((c = cin.get()) != EOF && c != '\n' ) {
 			buffer += static_cast<char>(c);
 	
@@ -75,15 +78,30 @@ Every process has a unique ID (PID)
 		- printf() : Relies on format specifiers to interpret data types
 		- cout : Type-safe. It automatically determines the data type of the variable being output and applies appropriate formatting
 		- Generally printf() is considered faster due to its lower level implementation 
-		- cerr is virtually the same as fprintf while perror will also load and display the appropriate error message depending on perror and also this cannot display variables 
+		- perror() -> prints an error message based on the "errno" variable
+		- cerr() -> C++ output stream that lets you print your own error message
 	- If tokens[0] == cd , and then we will have two if statements one is with arguments and the other is without arguments -> tokens.size() == -1 then it should lead to "HOME" -> const char* home = getenv("HOME) ..
 	- And the one with arguments will use chdir(tokens[1].c_str() != 0)
 
-- PART 2.1 
+- PART 2.A
 	- Changing the prompt head -> for this we use cwd(current working directory) , if getcwd(cwd, sizeof(cwd)) == nullptr , then we will return "orbit" then if pos (path.find_last_of("/")) is string::npos then return path
 	- For handling the root dir , we check whether pos == length of path -1 && pos == 0 , return "/"
+	- So now the shell is working with all the basic features , but still the autocomplete is not working for which we have 
+		- My thinking :
+			- For example we want to cd into a folder , when the user writes the command and presses "tab" we will check whether the string that we got matches any of the given string and if yes then we will replace the entire string with the matched string .....
+		- Research : [https://tiswww.case.edu/php/chet/readline/readline.html#How-Completing-Works]
+			- The Readline library provides the user interface to completion and two of the most comman completion functions : fileName and userName  
+			- readline reads a line from the terminal and return it , using prompt as a prompt . If prompt is NULL or empty string , readline doesn't issue a prompt. 
+			- And this can be customized by putting commands in an initialization file (inputrc file). 
+			- There are different types of completions 
+				1. Command Completion 
+				2. File and directory completion 
+				3. Argument Completion 
+				4. Fuzzy Completion 
+	- We are using *termios* for this part of the project 
+	- RAII - Resource acquistion is Initialization -> allows us to associate resource cleanup with an object's lifetime  
+	- 
 
-- PART 2.2 
-	- Using AI to create a make file 
+
 	 
 	
