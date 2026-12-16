@@ -119,4 +119,7 @@ Every process has a unique ID (PID)
 
 
 	 
-	
+
+# Technical Difficulties 
+- Non-fast-forward rejection -> Push is being rejected because your local main branch is behing the remote Github main branch 
+- 
