@@ -12,3 +12,7 @@ orbit
 # IDE
 .vscode/
 .idea/
+
+#Excalidraw
+Orbit.excalidraw
+

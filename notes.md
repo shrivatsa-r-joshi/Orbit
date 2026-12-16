@@ -36,6 +36,8 @@ Every process has a unique ID (PID)
 - ifndef - stands for "if not defined" -> its a preprocessor directive used to prevent a header file from being included multiple times 
 
 ## Creating a shell 
+- 0 -> ON SUCCESS
+- -1 -> ON ERROR
 - PART 1 - 
 	- We need to create a endless loop and let the user to enter a string
 		string read_line() {
@@ -100,7 +102,20 @@ Every process has a unique ID (PID)
 				4. Fuzzy Completion 
 	- We are using *termios* for this part of the project 
 	- RAII - Resource acquistion is Initialization -> allows us to associate resource cleanup with an object's lifetime  
+	- When we press BACKSPACE , the terminal typically sends one of these character values
+		- 127 (DEL) commonly used by terminal emulators
+		- 8 (BS) used by some config
+		- So we just convert the input from character to int type and then check whether its similar to any of these integers , if yes then we will check whether buffer is empty if no then pop otherwise continue
+	- stringstream -> allows strings to be treated as input and output streams. can be used to extract data from strings like cin and build strings by inserting values like cout 
+	- getline() -> used to read an entire line of text from an input stream -> getline(stream , str, delim)
+		- stream -> input stream from where characters are read
+		- str -> string where the input is stored after being read from the stream 
+		- delim -> Delimiter is a character where getline stops to read the data
+	- So after completing the basic autocompletion , I figured out that autocomplete is not working for "folders" and "files"
+	- ![tab_error](image.png) Errors that i encountered , when i press tab the line is printing again and again , rather than just shifiting to the next option and also there is another problem currently that is folders and files are not being autocompleted
 	- 
+	
+	
 
 
 	 
