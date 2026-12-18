@@ -135,7 +135,6 @@ string read_line() {
 				}
 
 				if (suggestions.size() == 1) {
-					// The prefix is already on screen, so print only the missing suffix.
 					const string remaining = suggestions[0].substr(originalPrefix.length());
 					buffer = suggestions[0];
 					cout << remaining << flush;
@@ -143,6 +142,7 @@ string read_line() {
 					suggestions.clear();
 					selectedIndex = -1;
 				}
+				
 				else {
 					selectedIndex = -1;
 					isCompleting = true;
@@ -156,9 +156,8 @@ string read_line() {
 
 					const int terminal_width = (w.ws_col > 0) ? w.ws_col : 80;
 
-					// Move below the typed line, show choices, then restore the prompt.
 					cout << '\n';
-					display_suggestions(suggestions, -1, terminal_width);
+					display_suggestions(suggestions, selectedIndex, terminal_width);
 					display_prompt();
 					cout << originalPrefix << flush;
 				}
@@ -169,6 +168,8 @@ string read_line() {
 
 				if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &w) == -1) {
 					perror("ioctl");
+					isCompleting = false;
+					suggestions.clear();
 					continue;
 				}
 
@@ -187,12 +188,12 @@ string read_line() {
 					static_cast<size_t>(columns)
 				);
 
-				// Cursor is on the prompt line. Move to the first suggestion row.
-				cout << "\033[" << rows << "A\r";
+				cout << "\r\033[2K";
+
+				cout << "\033[" << rows + 1 << "A\r" ; //Pressing tab executes this line
 				display_suggestions(suggestions, selectedIndex, terminal_width);
 
-				// display_suggestions ends on the prompt row; clear and redraw it.
-				cout << "\033[2K";
+				cout << "\033[";
 				display_prompt();
 				cout << buffer << flush;
 			}
@@ -211,4 +212,5 @@ string read_line() {
 	}
 	return buffer;
 }
+	
 #endif
