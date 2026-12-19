@@ -114,7 +114,10 @@ Every process has a unique ID (PID)
 	- So after completing the basic autocompletion , I figured out that autocomplete is not working for "folders" and "files"
 	- ![tab_error](image.png) Errors that i encountered , when i press tab the line is printing again and again , rather than just shifiting to the next option and also there is another problem currently that is folders and files are not being autocompleted
 	- 
-	
+
+	- Customizing the shell : 
+		- So i created a glyph logo for orbit using claude and its incoporated in the jetbrains mono nerd font , but the problem is if the user is using someother nerd font , then he will not see this logo 
+		- For this acc to chatgpt , we are going to extract the standalone glyph file and then 
 	
 
 
