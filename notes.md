@@ -113,11 +113,19 @@ Every process has a unique ID (PID)
 		- delim -> Delimiter is a character where getline stops to read the data
 	- So after completing the basic autocompletion , I figured out that autocomplete is not working for "folders" and "files"
 	- ![tab_error](image.png) Errors that i encountered , when i press tab the line is printing again and again , rather than just shifiting to the next option and also there is another problem currently that is folders and files are not being autocompleted
-	- 
 
 	- Customizing the shell : 
 		- So i created a glyph logo for orbit using claude and its incoporated in the jetbrains mono nerd font , but the problem is if the user is using someother nerd font , then he will not see this logo 
-		- For this acc to chatgpt , we are going to extract the standalone glyph file and then 
+		- For this acc to chatgpt , we are going to extract the standalone glyph file 
+		- Hence this didnt work , so we are back to normal prompt head ![prompt_head_image](image_1.png)
+
+	- Hence I am back after 6 days and I am not able to understand any code , but still I thought i had fixed my autocomplete bug, but no the bug still there and its irritating me !!! I am now thinking of re-writing the entire tab function because thats the last thing that is left. These are the side effects of writing the code *AI* . Actual *"SLOP CODE"*
+	- What suddenly it started to work !! I just rewrote the same exact code , OMGG !!!
+
+- PART 2.B :
+	- Now we will implement history and arrow keys to work: 
+		- 
+
 	
 
 
