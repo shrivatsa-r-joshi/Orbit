@@ -13,6 +13,9 @@ orbit
 .vscode/
 .idea/
 
-#Excalidraw
+#Excalidraw and Files
 Orbit.excalidraw
+test_autocomplete.cpp
+
+
 
