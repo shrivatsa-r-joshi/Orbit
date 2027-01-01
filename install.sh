@@ -41,5 +41,13 @@ install -m 755 "$TMP_DIR/build/orbit" "$INSTALL_DIR/orbit"
 
 echo "✅ Orbit installed successfully!"
 
-# Launch Orbit
-exec "$INSTALL_DIR/orbit"
+# Tell the user how to start it
+case ":$PATH:" in
+  *":$INSTALL_DIR:"*)
+    echo "Type 'orbit' to start."
+    ;;
+  *)
+    echo "Add $INSTALL_DIR to your PATH, then open a new terminal:"
+    echo "  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc"
+    ;;
+esac
