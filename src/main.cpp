@@ -23,7 +23,7 @@ void orbit() {
 			cout << "Have a nice day!\n";
 			break;
 		}
-		
+
 		vector<string> tokens = parse_line(input);
 		execute_command(tokens);
 		

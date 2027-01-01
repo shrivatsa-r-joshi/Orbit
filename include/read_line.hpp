@@ -133,8 +133,31 @@ string read_line() {
 
     else if (c == '\t') {
       if (!isCompleting) {
+
         originalPrefix = buffer;
-        suggestions = get_command_suggestions(originalPrefix);
+
+        // Find the beginning of the current token
+        size_t tokenStart = buffer.find_last_of(" \t");
+
+        if (tokenStart == string::npos)
+          tokenStart = 0;
+        else
+          tokenStart++;
+
+        // Extract the current token
+        string currentWord = buffer.substr(tokenStart);
+
+        // First token without a slash = command completion
+        if (tokenStart == 0 && currentWord.find('/') == string::npos) {
+          suggestions = get_command_suggestions(currentWord);
+        } else {
+          // Complete files and directories
+          vector<string> pathSuggestions = get_path_suggestions(currentWord);
+
+          for (const auto &match : pathSuggestions) {
+            suggestions.push_back(buffer.substr(0, tokenStart) + match);
+          }
+        }
 
         if (suggestions.empty()) {
           continue;
@@ -143,9 +166,19 @@ string read_line() {
         if (suggestions.size() == 1) {
           const string remaining =
               suggestions[0].substr(originalPrefix.length());
+
           buffer = suggestions[0];
-          cout << remaining << flush;
-          // buffer += ' ';
+          cout << remaining;
+
+          // Add a space after files and commands,
+          // but not after directories.
+          if (buffer.empty() || buffer.back() != '/') {
+            buffer += ' ';
+            cout << ' ';
+          }
+
+          cout << flush;
+
           suggestions.clear();
           selectedIndex = -1;
         }
